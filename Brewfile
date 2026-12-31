@@ -18,6 +18,7 @@ brew "zsh-syntax-highlighting"
 brew "jandedobbeleer/oh-my-posh/oh-my-posh"
 
 # Desktop apps (macOS host)
+cask "font-jetbrains-mono-nerd-font"
 cask "ghostty"
 cask "visual-studio-code"
 cask "itsycal"

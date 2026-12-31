@@ -5,8 +5,9 @@ Contains **no secrets**, **no personal email addresses**, **no AI harness config
 
 ## Contents
 
-- `Brewfile`: macOS Homebrew packages and apps (`chezmoi`, `mise`, `lima`, `ghostty`, `tmux`, `libpq`/`psql`, etc.)
-- `Library/Application Support/com.mitchellh.ghostty/config`: macOS Ghostty config (Dracula, JetBrains Mono, `clipboard-write = allow` for OSC 52, no auto-tmux so `vm <name>` opens tmux cleanly inside each VM)
+- `Brewfile`: macOS Homebrew packages and apps (`chezmoi`, `mise`, `lima`, `ghostty`, `font-jetbrains-mono-nerd-font`, `tmux`, `libpq`/`psql`, etc.)
+- `Library/Application Support/com.mitchellh.ghostty/config`: macOS Ghostty config (Dracula, JetBrains Mono, `clipboard-write = allow` for OSC 52, `copy-on-select = clipboard`, no auto-tmux so `vm <name>` opens tmux cleanly inside each VM)
+- `Library/Application Support/Code/User/{settings.json,keybindings.json}`: macOS VS Code settings (`remote.SSH.defaultExtensions`, Linux `zsh` profile, Nerd Font terminal, right-side panel default) and keybindings
 - `dot_zshrc.tmpl`, `dot_zprofile.tmpl`, `dot_tmux.conf.tmpl`, `dot_gitconfig.tmpl`, `ZSHTheme.json`: cross-platform shell, prompt (shows `@<hostname>` on Linux VMs), tmux, and git base
 - `dot_local/bin/executable_ssh-init`: provider-agnostic script (`ssh-init <host> <email> [ed25519|rsa]`) to generate a dedicated SSH key for any Git/SSH host, register it in `~/.ssh/config`, and copy the public key to the clipboard (`pbcopy` / OSC 52)
 - `dot_config/mise/config.toml`: global runtime default (`node = "24"`) + idiomatic version file support (`.nvmrc`, `.python-version`)
@@ -46,7 +47,7 @@ Add this line at the **very top** of `~/.ssh/config` (before any `Host` block) s
 Include ~/.lima/*/ssh.config
 ```
 
-Add `remote.SSH.defaultExtensions` to your macOS VS Code `settings.json` so every new VM automatically receives ESLint, Prettier, Prisma, GitLens, Tailwind, etc. on first connect.
+`settings.json` (applied by `chezmoi`) already configures `remote.SSH.defaultExtensions`, the Linux `zsh` terminal profile, Nerd Font rendering, and the right-side terminal panel so every new VM works automatically on first connect.
 
 ---
 

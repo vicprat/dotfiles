@@ -1,0 +1,247 @@
+{
+  "symbols.hidesExplorerArrows": false,
+  "redhat.telemetry.enabled": true,
+  "breadcrumbs.enabled": false,
+  "json.maxItemsComputed": 5000000,
+  "files.autoSave": "off",
+  "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": true,
+  "diffEditor.ignoreTrimWhitespace": false,
+  "settingsSync.ignoredSettings": ["-window.zoomLevel"],
+  "extensions.ignoreRecommendations": true,
+  "prettier.printWidth": 120,
+  "prettier.requireConfig": true,
+  "emmet.syntaxProfiles": {
+    "javascript": "jsx"
+  },
+  "emmet.includeLanguages": {
+    "javascript": "javascriptreact"
+  },
+  "security.workspace.trust.untrustedFiles": "open",
+  "security.workspace.trust.startupPrompt": "always",
+  "security.workspace.trust.enabled": false,
+  "window.title": "${dirty}${separator}${activeEditorLong}${separator}${rootName}",
+  "window.titleSeparator": " → ",
+  "window.doubleClickIconToClose": true,
+  "window.commandCenter": true,
+  "explorer.compactFolders": true,
+  "explorer.confirmDragAndDrop": false,
+  "explorer.confirmDelete": false,
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.patterns": {
+    "*.ts": "${capture}.js",
+    "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+    "*.jsx": "${capture}.js",
+    "*.tsx": "${capture}.ts",
+    "tsconfig.json": "tsconfig.*.json",
+    "package.json": ".eslint*, .prettier*, .cypress*, cypress*, jest*, tsconfig*, tslint*,  ecosystem*, .babel*, babel*, azure*, config-overrides*, .editorconfig*, .gitignore*, .npmrc*, package-lock*, yarn*, pnpm-lock*, bun.lockb, vite*, .npm*",
+    "Dockerfile": "Dockerfile*, .docker*",
+    ".env": ".env*",
+    "*.sqlite": "${capture}.${extname}-*",
+    "*.db": "${capture}.${extname}-*",
+    "*.sqlite3": "${capture}.${extname}-*",
+    "*.db3": "${capture}.${extname}-*",
+    "*.sdb": "${capture}.${extname}-*",
+    "*.s3db": "${capture}.${extname}-*"
+  },
+  "workbench.startupEditor": "newUntitledFile",
+  "workbench.productIconTheme": "Default",
+  "workbench.iconTheme": "symbols",
+  "workbench.editor.wrapTabs": true,
+  "workbench.editor.scrollToSwitchTabs": true,
+  "workbench.editor.highlightModifiedTabs": true,
+  "workbench.editor.empty.hint": "hidden",
+  "workbench.editor.labelFormat": "short",
+  "workbench.activityBar.location": "default",
+  "workbench.statusBar.visible": true,
+  "editor.tabSize": 2,
+  "editor.codeLensFontFamily": "Fira Code Retina, Geist Mono, Jetbrains Mono, Monaspace Xenon, monospace, Monaspace Radon, Roboto Mono, Monaspace Xenon, Monaspace Neon, Cascadia Code",
+  "editor.fontLigatures": true,
+  "editor.fontWeight": "400",
+  "editor.renderLineHighlight": "gutter",
+  "editor.parameterHints.enabled": false,
+  "editor.suggestSelection": "first",
+  "editor.cursorStyle": "underline",
+  "editor.accessibilitySupport": "off",
+  "editor.bracketPairColorization.enabled": true,
+  "editor.formatOnSave": true,
+  "editor.language.brackets": [],
+  "editor.guides.bracketPairs": true,
+  "editor.language.colorizedBracketPairs": [],
+  "editor.minimap.autohide": "mouseover",
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.fixAll.eslint": "explicit"
+  },
+  "eslint.debug": true,
+  "eslint.format.enable": true,
+  "eslint.trace.server": "messages",
+  "terminal.integrated.defaultProfile.osx": "zsh",
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font, JetBrainsMonoNL Nerd Font, JetBrains Mono",
+  "terminal.integrated.fontSize": 16,
+  "terminal.integrated.profiles.linux": {
+    "zsh": {
+      "path": "/usr/bin/zsh",
+      "args": ["-l"]
+    }
+  },
+  "terminal.integrated.profiles.osx": {
+    "bash": {
+      "path": "bash",
+      "args": ["-l"],
+      "icon": "terminal-bash"
+    },
+    "zsh": {
+      "path": "/bin/zsh",
+      "args": ["-l"]
+    },
+    "fish": {
+      "path": "fish",
+      "args": ["-l"]
+    },
+    "tmux": {
+      "path": "tmux",
+      "icon": "terminal-tmux"
+    },
+    "pwsh": {
+      "path": "pwsh",
+      "icon": "terminal-powershell"
+    }
+  },
+  "files.exclude": {
+    "**/.classpath": true,
+    "**/.DS_Store": true,
+    "**/.factorypath": true,
+    "**/.git": true,
+    "**/.hg": true,
+    "**/.project": true,
+    "**/.settings": true,
+    "**/.svn": true,
+    "**/CVS": true
+  },
+  "files.associations": {
+    ".sequelizerc": "javascript",
+    ".stylelintrc": "json",
+    ".prettierrc": "json"
+  },
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  "gitlens.codeLens.recentChange.enabled": false,
+  "gitlens.codeLens.authors.enabled": false,
+  "gitlens.codeLens.enabled": false,
+  "gitlens.gitCommands.closeOnFocusOut": true,
+  "gitlens.gitCommands.search.showResultsInSideBar": false,
+  "javascript.suggest.autoImports": true,
+  "javascript.updateImportsOnFileMove.enabled": "always",
+  "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": true,
+  "typescript.tsserver.log": "off",
+  "typescript.suggest.autoImports": true,
+  "typescript.updateImportsOnFileMove.enabled": "never",
+  "typescript.referencesCodeLens.enabled": true,
+  "material-icon-theme.folders.theme": "specific",
+  "material-icon-theme.folders.associations": {
+    "infra": "app",
+    "entities": "class",
+    "schemas": "class",
+    "typeorm": "database",
+    "repositories": "mappings",
+    "http": "container",
+    "migrations": "tools",
+    "modules": "components",
+    "implementations": "core",
+    "dtos": "typescript",
+    "fakes": "mock",
+    "websockets": "pipe",
+    "protos": "pipe",
+    "grpc": "pipe"
+  },
+  "material-icon-theme.files.associations": {
+    "ormconfig.json": "database",
+    "tsconfig.json": "tune",
+    "*.proto": "3d"
+  },
+  "highlight-matching-tag.styles": {
+    "opening": {
+      "name": {
+        "underline": "yellow"
+      }
+    }
+  },
+  "scss.validate": true,
+  "scss.format.enable": true,
+  "scss.format.braceStyle": "collapse",
+  "scss.format.spaceAroundSelectorSeparator": true,
+  "scss.format.newlineBetweenSelectors": true,
+  "scss.lint.duplicateProperties": "warning",
+  "scss.lint.float": "warning",
+  "scss.lint.hexColorLength": "warning",
+  "scss.lint.idSelector": "warning",
+  "scss.lint.ieHack": "warning",
+  "scss.lint.important": "warning",
+  "scss.lint.importStatement": "warning",
+  "scss.lint.universalSelector": "warning",
+  "scss.lint.unknownVendorSpecificProperties": "warning",
+  "[javascript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[css][scss][less]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[html]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[markdown]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "terminal.integrated.env.linux": {},
+  "console-ninja.featureSet": "Community",
+  "remote.autoForwardPortsSource": "hybrid",
+  "python.analysis.extraPaths": [],
+  "github.copilot.nextEditSuggestions.enabled": true,
+  "workbench.sideBar.location": "right",
+  "workbench.panel.defaultLocation": "right",
+  "python.defaultInterpreterPath": "/usr/local/bin/python3",
+  "symbols.files.associations": {
+    "*.module.ts": "nest",
+    "*.service.ts": "nest-service",
+    "*.controller.ts": "nest-controller",
+    "*.guard.ts": "nest-guard",
+    "*.decorator.ts": "nest-decorator",
+    "*.middleware.ts": "nest-middleware"
+  },
+  "symbols.folders.associations": {
+    "always": true
+  },
+  "editor.dropIntoEditor.preferences": [],
+  "workbench.colorTheme": "Dark Modern",
+  "chat.viewSessions.orientation": "stacked",
+  "chat.disableAIFeatures": true,
+  "diffEditor.renderSideBySide": true,
+  "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+  "remote.SSH.defaultExtensions": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "rvest.vs-code-prettier-eslint",
+    "prisma.prisma",
+    "eamodio.gitlens",
+    "bradlc.vscode-tailwindcss",
+    "formulahendry.auto-rename-tag",
+    "yoavbls.pretty-ts-errors",
+    "redhat.vscode-yaml",
+    "timonvs.reactsnippetsstandard",
+    "graphql.vscode-graphql",
+    "graphql.vscode-graphql-syntax"
+  ]
+}
