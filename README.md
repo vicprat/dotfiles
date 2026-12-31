@@ -56,13 +56,10 @@ Add `remote.SSH.defaultExtensions` to your macOS VS Code `settings.json` so ever
 
 ```bash
 limactl start --name=<name> ~/development/personal/dotfiles/lima/dev-vm.yaml
-```
-
-If `docker run --rm hello-world` reports `permission denied` on the very first shell (due to Lima's initial SSH ControlMaster), restart the VM once so the `docker` group applies permanently:
-
-```bash
 limactl restart <name>
 ```
+
+*(The one-time `restart` refreshes Lima's SSH ControlMaster so the `docker` group and `zsh` login shell are active from the first session.)*
 
 ### 2. Initialize dotfiles, runtime, and SSH key (inside the VM)
 

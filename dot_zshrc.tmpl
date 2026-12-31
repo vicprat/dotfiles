@@ -35,7 +35,7 @@ alias code-workspace='code *.code-workspace'
 # --- Lima VM helpers ---
 vm() {
   local name="${1:?Usage: vm <instance-name>}"
-  limactl shell "$name" -- tmux new-session -A -s main
+  TERM=xterm-256color limactl shell "$name" -- tmux new-session -A -s main
 }
 
 vm-code() {

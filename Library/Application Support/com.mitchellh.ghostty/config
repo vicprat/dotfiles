@@ -20,6 +20,7 @@ window-padding-balance = true
 mouse-hide-while-typing = true
 macos-option-as-alt = true
 clipboard-write = allow
+copy-on-select = clipboard
 confirm-close-surface = false
 
 # --- Typography ---

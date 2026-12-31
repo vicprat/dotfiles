@@ -49,14 +49,12 @@ provision:
       if ! command -v oh-my-posh >/dev/null 2>&1; then
         curl -fsSL https://ohmyposh.dev/install.sh | bash -s -- -d /usr/local/bin
       fi
-      if [ -n "${LIMA_CIDATA_USER:-}" ] && id "$LIMA_CIDATA_USER" >/dev/null 2>&1; then
-        usermod -aG docker "$LIMA_CIDATA_USER"
-        usermod -s /usr/bin/zsh "$LIMA_CIDATA_USER"
-      fi
   - mode: user
     script: |
       #!/bin/bash
       set -eux -o pipefail
+      sudo usermod -aG docker "$USER" || true
+      sudo usermod -s /usr/bin/zsh "$USER" || true
       if ! command -v mise >/dev/null 2>&1; then
         curl -fsSL https://mise.run | sh
       fi
