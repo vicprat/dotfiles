@@ -5,23 +5,22 @@ Contains **no secrets**, **no personal email addresses**, **no AI harness config
 
 ## Contents
 
-- `Brewfile`: macOS Homebrew packages and apps (`chezmoi`, `mise`, `lima`, `ghostty`, `tmux`, etc.)
-- `dot_zshrc.tmpl`, `dot_zprofile.tmpl`, `dot_tmux.conf`, `dot_gitconfig.tmpl`: cross-platform shell and git base
+- `Brewfile`: macOS Homebrew packages and apps (`chezmoi`, `mise`, `lima`, `ghostty`, `tmux`, `libpq`/`psql`, etc.)
+- `Library/Application Support/com.mitchellh.ghostty/config`: macOS Ghostty config (Dracula, JetBrains Mono, `clipboard-write = allow` for OSC 52, no auto-tmux so `vm <name>` opens tmux cleanly inside each VM)
+- `dot_zshrc.tmpl`, `dot_zprofile.tmpl`, `dot_tmux.conf.tmpl`, `dot_gitconfig.tmpl`, `ZSHTheme.json`: cross-platform shell, prompt (shows `@<hostname>` on Linux VMs), tmux, and git base
 - `dot_local/bin/executable_ssh-init`: provider-agnostic script (`ssh-init <host> <email> [ed25519|rsa]`) to generate a dedicated SSH key for any Git/SSH host, register it in `~/.ssh/config`, and copy the public key to the clipboard (`pbcopy` / OSC 52)
 - `dot_config/mise/config.toml`: global runtime default (`node = "24"`) + idiomatic version file support (`.nvmrc`, `.python-version`)
 - `dot_config/git/ignore`: global gitignore (keeps `mise.local.toml` untracked in every repo)
-- `lima/dev-vm.yaml`: generic isolated Ubuntu 24.04 ARM64 VM template (`vz`, `mounts: []`, `ssh.forwardAgent: false`, native Docker Engine)
+- `lima/dev-vm.yaml`: generic isolated Ubuntu 24.04 ARM64 VM template (`vz`, `mounts: []`, `ssh.forwardAgent: false`, native Docker Engine, `chezmoi`, `mise`, `oh-my-posh`, `tpm`, `psql`, `zsh`)
 
 ## Machine-local overrides (never tracked in Git)
 
 - `~/.gitconfig.local`: machine/VM-specific git overrides
 - `~/.zshrc.local`: machine/VM-specific aliases or environment variables
 
-## Bootstrap
+---
 
-Because this repo is public, initial bootstrap clones read-only over HTTPS (no SSH key or credentials required). Once `chezmoi` installs `ssh-init`, generate the dedicated SSH key for that machine/VM.
-
-### New macOS host
+## Bootstrap — New macOS Host
 
 ```bash
 git clone https://github.com/vicprat/dotfiles.git ~/development/personal/dotfiles
@@ -35,12 +34,95 @@ ssh-init <git-host> <your-email>
 git -C ~/development/personal/dotfiles remote set-url origin git@<git-host>:vicprat/dotfiles.git
 ```
 
-### New isolated Linux Lima VM
+### One-time VS Code Remote-SSH setup (macOS host)
 
 ```bash
+code --install-extension ms-vscode-remote.remote-ssh
+```
+
+Add this line at the **very top** of `~/.ssh/config` (before any `Host` block) so SSH and VS Code discover all Lima VMs automatically:
+
+```sshconfig
+Include ~/.lima/*/ssh.config
+```
+
+Add `remote.SSH.defaultExtensions` to your macOS VS Code `settings.json` so every new VM automatically receives ESLint, Prettier, Prisma, GitLens, Tailwind, etc. on first connect.
+
+---
+
+## Bootstrap — New Isolated Linux Lima VM
+
+### 1. Create and start the VM (from macOS)
+
+```bash
+limactl start --name=<name> ~/development/personal/dotfiles/lima/dev-vm.yaml
+```
+
+If `docker run --rm hello-world` reports `permission denied` on the very first shell (due to Lima's initial SSH ControlMaster), restart the VM once so the `docker` group applies permanently:
+
+```bash
+limactl restart <name>
+```
+
+### 2. Initialize dotfiles, runtime, and SSH key (inside the VM)
+
+Enter the VM directly into its `main` tmux session (from macOS):
+
+```bash
+vm <name>
+```
+
+Inside the VM:
+
+```bash
+# Optional: set a shorter hostname shown in the prompt ([ user@<hostname>])
+sudo hostnamectl set-hostname <name>
+
+# Verify Docker and host isolation
+docker run --rm hello-world
+ls /Users   # expected: No such file or directory
+
+# Apply dotfiles and install Node via mise
 git clone https://github.com/vicprat/dotfiles.git ~/dotfiles
 chezmoi init --source ~/dotfiles --apply
+exec zsh
+```
 
-# Create the single dedicated SSH key for this VM's Git host
+Then (in the new `zsh` shell):
+
+```bash
+mise install
+node -v && npm -v && psql --version
+
+# Generate the single dedicated SSH key for this VM's Git host (copies via OSC 52)
 ssh-init <git-host> <your-email> [ed25519|rsa]
+```
+
+Install tmux plugins once inside tmux: press **`Ctrl+b`** then **`I`** (uppercase).
+
+---
+
+## Daily VM Workflow (from macOS)
+
+```bash
+limactl list                    # check running/stopped VMs
+limactl start <name>            # start a stopped VM (~8–10 s)
+vm <name>                       # attach to (or create) tmux session inside the VM
+vm-code <name>                  # open VS Code Remote-SSH on ~/workspace inside the VM
+vm-code <name> /path/to/file    # open a specific folder or .code-workspace inside the VM
+limactl stop <name>             # stop the VM when done (0% CPU / battery)
+```
+
+## Deleting / Recreating a VM (from macOS)
+
+```bash
+# Graceful stop + delete
+limactl stop <name>
+limactl delete <name>
+
+# Or force delete in one command (even if running)
+limactl delete -f <name>
+
+# Verify removal
+limactl list
 ```

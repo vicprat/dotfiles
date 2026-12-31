@@ -1,5 +1,10 @@
 # --- Keybindings & General Settings ---
 
+{{- if eq .chezmoi.os "linux" }}
+# Always start Zsh inside Linux VMs
+set -g default-shell /usr/bin/zsh
+{{- end }}
+
 # Reload configuration
 bind r source-file ~/.tmux.conf \; display "Settings reloaded!"
 

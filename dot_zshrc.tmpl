@@ -31,6 +31,20 @@ fi
 # --- Workspace alias ---
 alias code-workspace='code *.code-workspace'
 
+{{- if eq .chezmoi.os "darwin" }}
+# --- Lima VM helpers ---
+vm() {
+  local name="${1:?Usage: vm <instance-name>}"
+  limactl shell "$name" -- tmux new-session -A -s main
+}
+
+vm-code() {
+  local name="${1:?Usage: vm-code <instance-name> [remote-path]}"
+  local remote_path="${2:-/home/$USER.guest/workspace}"
+  code --remote "ssh-remote+lima-$name" "$remote_path"
+}
+{{- end }}
+
 # --- Git helpers ---
 gsync() {
     if [ -z "$1" ]; then
@@ -94,7 +108,12 @@ fi
 
 # --- FZF & Zsh plugins ---
 if command -v fzf >/dev/null 2>&1; then
-  eval "$(fzf --zsh)"
+  if fzf --zsh >/dev/null 2>&1; then
+    eval "$(fzf --zsh)"
+  else
+    [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
+    [ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
+  fi
 fi
 
 {{- if eq .chezmoi.os "darwin" }}

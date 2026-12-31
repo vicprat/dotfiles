@@ -3,4 +3,5 @@ Brewfile
 lima/**
 {{- if ne .chezmoi.os "darwin" }}
 .zprofile
+Library/**
 {{- end }}

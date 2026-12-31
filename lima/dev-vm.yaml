@@ -1,8 +1,8 @@
 # Generic isolated Linux ARM64 development VM for Lima (macOS Apple Silicon)
-# Zero company data. Copy/customize locally for work or personal compartments.
+# Zero company data. Reuse for work or personal isolated compartments.
 # Usage example:
 #   limactl start --name=dev-vm ~/development/personal/dotfiles/lima/dev-vm.yaml
-#   limactl shell dev-vm
+#   vm dev-vm
 #   limactl stop dev-vm
 
 vmType: "vz"
@@ -43,16 +43,25 @@ provision:
       if ! command -v docker >/dev/null 2>&1; then
         curl -fsSL https://get.docker.com | sh
       fi
+      if ! command -v chezmoi >/dev/null 2>&1; then
+        sh -c "$(curl -fsLS get.chezmoi.io)" -- -b /usr/local/bin
+      fi
+      if ! command -v oh-my-posh >/dev/null 2>&1; then
+        curl -fsSL https://ohmyposh.dev/install.sh | bash -s -- -d /usr/local/bin
+      fi
+      if [ -n "${LIMA_CIDATA_USER:-}" ] && id "$LIMA_CIDATA_USER" >/dev/null 2>&1; then
+        usermod -aG docker "$LIMA_CIDATA_USER"
+        usermod -s /usr/bin/zsh "$LIMA_CIDATA_USER"
+      fi
   - mode: user
     script: |
       #!/bin/bash
       set -eux -o pipefail
-      sudo usermod -aG docker "$USER" || true
       if ! command -v mise >/dev/null 2>&1; then
         curl -fsSL https://mise.run | sh
       fi
-      if ! command -v chezmoi >/dev/null 2>&1; then
-        sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+      if [ ! -d "$HOME/.tmux/plugins/tpm" ]; then
+        git clone https://github.com/tmux-plugins/tpm "$HOME/.tmux/plugins/tpm"
       fi
       mkdir -p "$HOME/workspace"
 
