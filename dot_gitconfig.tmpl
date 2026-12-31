@@ -1,0 +1,13 @@
+[user]
+	name = {{ .name }}
+	email = {{ .email }}
+
+[core]
+	excludesfile = ~/.config/git/ignore
+
+[init]
+	defaultBranch = main
+
+# Machine- or VM-specific overrides (never committed to GitHub)
+[include]
+	path = ~/.gitconfig.local

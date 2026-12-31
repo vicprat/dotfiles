@@ -1,0 +1,65 @@
+# Generic isolated Linux ARM64 development VM for Lima (macOS Apple Silicon)
+# Zero company data. Copy/customize locally for work or personal compartments.
+# Usage example:
+#   limactl start --name=dev-vm ~/development/personal/dotfiles/lima/dev-vm.yaml
+#   limactl shell dev-vm
+#   limactl stop dev-vm
+
+vmType: "vz"
+os: "Linux"
+arch: "aarch64"
+
+images:
+  - location: "https://cloud-images.ubuntu.com/releases/24.04/release/ubuntu-24.04-server-cloudimg-arm64.img"
+    arch: "aarch64"
+
+cpus: 4
+memory: "8GiB"
+disk: "60GiB"
+
+# Strict filesystem isolation: do NOT mount macOS host directories into this VM
+mounts: []
+
+# Strict SSH isolation: never forward host ssh-agent keys into this VM
+ssh:
+  forwardAgent: false
+
+# Native Docker Engine inside the VM (replaces Docker Desktop)
+containerd:
+  system: false
+  user: false
+
+provision:
+  - mode: system
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      export DEBIAN_FRONTEND=noninteractive
+      apt-get update
+      apt-get install -y --no-install-recommends \
+        ca-certificates curl git zsh tmux fzf ripgrep fd-find \
+        build-essential unzip jq postgresql-client \
+        zsh-autosuggestions zsh-syntax-highlighting
+      if ! command -v docker >/dev/null 2>&1; then
+        curl -fsSL https://get.docker.com | sh
+      fi
+  - mode: user
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      sudo usermod -aG docker "$USER" || true
+      if ! command -v mise >/dev/null 2>&1; then
+        curl -fsSL https://mise.run | sh
+      fi
+      if ! command -v chezmoi >/dev/null 2>&1; then
+        sh -c "$(curl -fsLS get.chezmoi.io)" -- -b "$HOME/.local/bin"
+      fi
+      mkdir -p "$HOME/workspace"
+
+probes:
+  - description: "Docker Engine is ready"
+    script: |
+      #!/bin/bash
+      set -eux -o pipefail
+      systemctl is-active --quiet docker
+    hint: "Waiting for Docker Engine to start inside the VM..."

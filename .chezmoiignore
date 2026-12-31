@@ -1,0 +1,6 @@
+README.md
+Brewfile
+lima/**
+{{- if ne .chezmoi.os "darwin" }}
+.zprofile
+{{- end }}

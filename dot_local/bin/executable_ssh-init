@@ -1,0 +1,110 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Generate a dedicated SSH key for a given host on this machine/VM,
+# register it in ~/.ssh/config, and copy the public key to the clipboard.
+#
+# Usage:
+#   ssh-init <host> <email> [ed25519|rsa]
+
+usage() {
+  cat >&2 <<'EOF'
+Usage:
+  ssh-init <host> <email> [ed25519|rsa]
+
+Examples:
+  ssh-init git.example.com user@example.com
+  ssh-init git.example.com user@example.com rsa
+EOF
+  exit 2
+}
+
+[ $# -lt 2 ] || [ $# -gt 3 ] && usage
+
+host="$1"
+email="$2"
+keytype="${3:-ed25519}"
+
+case "$keytype" in
+  ed25519|rsa) ;;
+  *)
+    echo "Unsupported key type '$keytype'. Use 'ed25519' or 'rsa'." >&2
+    exit 2
+    ;;
+esac
+
+host_slug="$(printf '%s' "$host" | tr -cs 'a-zA-Z0-9' '_' | sed 's/^_//; s/_$//')"
+ssh_dir="$HOME/.ssh"
+key_path="$ssh_dir/id_${keytype}_${host_slug}"
+cfg_path="$ssh_dir/config"
+
+mkdir -p "$ssh_dir"
+chmod 700 "$ssh_dir"
+
+if [ -f "$key_path" ]; then
+  read -r -p "Key $key_path already exists. Overwrite? [y/N] " reply
+  if [[ ! "$reply" =~ ^[Yy]$ ]]; then
+    echo "Aborted."
+    exit 1
+  fi
+fi
+
+keygen_args=(-t "$keytype" -C "$email" -f "$key_path")
+if [ "$keytype" = "rsa" ]; then
+  keygen_args+=(-b 3072)
+fi
+
+ssh-keygen "${keygen_args[@]}"
+chmod 600 "$key_path"
+chmod 644 "${key_path}.pub"
+
+tmp_cfg="$(mktemp)"
+touch "$cfg_path"
+awk -v h="$host" '
+  $1=="Host" && $2==h { skip=1; next }
+  $1=="Host"          { skip=0 }
+  skip                { next }
+  NF==0               { pending=1; next }
+                      { if (pending) { print ""; pending=0 } print }
+' "$cfg_path" > "$tmp_cfg"
+[ -s "$tmp_cfg" ] && printf '\n' >> "$tmp_cfg"
+cat >> "$tmp_cfg" <<EOF
+Host $host
+    HostName $host
+    User git
+    IdentityFile $key_path
+    IdentitiesOnly yes
+EOF
+mv "$tmp_cfg" "$cfg_path"
+chmod 600 "$cfg_path"
+
+copied="no"
+if command -v pbcopy >/dev/null 2>&1; then
+  pbcopy < "${key_path}.pub"
+  copied="pbcopy"
+elif command -v wl-copy >/dev/null 2>&1; then
+  wl-copy < "${key_path}.pub"
+  copied="wl-copy"
+elif command -v xclip >/dev/null 2>&1; then
+  xclip -selection clipboard < "${key_path}.pub"
+  copied="xclip"
+elif [ -t 1 ]; then
+  # OSC 52 copies directly to the host terminal clipboard (supported by Ghostty over SSH)
+  b64="$(base64 < "${key_path}.pub" | tr -d '\r\n')"
+  if [ -n "${TMUX:-}" ]; then
+    printf '\033Ptmux;\033\033]52;c;%s\a\033\\' "$b64"
+  else
+    printf '\033]52;c;%s\a' "$b64"
+  fi
+  copied="terminal (OSC 52)"
+fi
+
+echo ""
+echo "Key created:  $key_path"
+echo "SSH config:   Host $host -> $key_path"
+echo "Clipboard:    $copied"
+echo ""
+echo "Public key:"
+cat "${key_path}.pub"
+echo ""
+echo "Verify access: git ls-remote --heads <repo-ssh-url>"

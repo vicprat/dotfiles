@@ -1,0 +1,123 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "leading_diamond": "<#5e81ac>\u250f</>",
+      "segments": [
+        {
+          "foreground": "#d8dee9",
+          "style": "plain",
+          "template": "<#5e81ac>[</><#88c0d0>\ueb99 {{ .UserName }}</><#5e81ac>]</>",
+          "type": "session"
+        },
+        {
+          "foreground": "#88c0d0",
+          "options": {
+            "style": "full"
+          },
+          "style": "plain",
+          "template": "<#5e81ac>--[</><#d8dee9>\uf115</> <#88c0d0>{{ .Path }}</><#5e81ac>]</>",
+          "type": "path"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "leading_diamond": "<#5e81ac>\u2523</>",
+      "segments": [
+        {
+          "foreground": "#b48ead",
+          "options": {
+            "fetch_status": true,
+            "fetch_upstream_icon": true
+          },
+          "style": "plain",
+          "template": "<#5e81ac>--[</><#d8dee9>{{ .UpstreamIcon }} </>{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <#ebcb8b>\uf044</> {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <#a3be8c>\uf046</> {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} <#d8dee9>\ueb4b</> {{ .StashCount }}{{ end }}<#5e81ac>]</>",
+          "type": "git"
+        },
+        {
+          "foreground": "#a3be8c",
+          "style": "plain",
+          "template": "<#5e81ac>--[</><#a3be8c>\ue718 {{ .Full }}</><#5e81ac>]</>",
+          "type": "node"
+        },
+        {  
+          "type": "python",
+          "style": "plain",
+          "foreground": "#ebcb8b",
+          "properties": {
+            "display_mode": "environment",
+            "fetch_virtual_env": true,
+            "home_enabled": false
+          },
+          "template": "<#5e81ac>--[</><#ebcb8b>\ue235 {{ if .Venv }}{{ .Venv }}{{ else }}{{ .Full }}{{ end }}</><#5e81ac>]</>"
+        },
+        {
+          "foreground": "#88c0d0",
+          "style": "plain",
+          "template": "<#5e81ac>--[</><#88c0d0>\uebd8 AZD: <#ebcb8b>{{ .DefaultEnvironment  }}</> :: <#ebcb8b>{{ .Version }}</></><#5e81ac>]</>",
+          "type": "azd"
+        },
+        {
+          "foreground": "#88c0d0",
+          "style": "plain",
+          "template": "<#5e81ac>--[</><#d8dee9>\uf270</> <#ebcb8b>{{ .Profile }}</>{{if .Region}}@<#ebcb8b>{{ .Region }}</>{{ end }}<#5e81ac>]</>",
+          "type": "aws"
+        },
+        {
+          "foreground": "#88c0d0",
+          "style": "plain",
+          "template": "<#5e81ac>--[</>{{ if .Error }}{{ .Error }}{{ else }}<#d8dee9>\uf1a0</> <#ebcb8b>{{ .Project }}</> :: <#ebcb8b>{{.Account}}</>{{ end }}<#5e81ac>]</>",
+          "type": "gcp"
+        },
+        {
+          "foreground": "#b48ead",
+          "style": "plain",
+          "template": "<#5e81ac>--[</><#d8dee9>\udb84\udcfe</> <#ebcb8b>{{.Context}}</>{{if .Namespace}} :: <#ebcb8b>{{.Namespace}}</>{{end}}<#5e81ac>]</>",
+          "type": "kubectl"
+        },
+        {
+          "foreground": "#b48ead",
+          "options": {
+            "style": "dallas",
+            "threshold": 500
+          },
+          "style": "plain",
+          "template": "<#5e81ac>--[</><#ebcb8b>\uf252 {{ .FormattedMs }}s</><#5e81ac>]</>",
+          "type": "executiontime"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "leading_diamond": "<#5e81ac>\u2514\u2500</>",
+      "segments": [
+        {
+          "style": "plain",
+          "template": "<#5e81ac>[</><#ebcb8b>#</><#5e81ac>]</>",
+          "type": "root"
+        },
+        {
+          "foreground": "#bf616a",
+          "style": "plain",
+          "template": "<#5e81ac>[</><#ffffff>\uea6c</> Error, check command<#5e81ac>]</>",
+          "type": "status"
+        },
+        {
+          "foreground": "#88c0d0",
+          "style": "plain",
+          "template": " > ",
+          "type": "text"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "final_space": true,
+  "version": 4
+}

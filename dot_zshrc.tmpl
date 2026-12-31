@@ -1,0 +1,115 @@
+# Cross-platform Zsh configuration (macOS host + Linux Lima VMs)
+
+# --- PATH ---
+export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.opencode/bin:$PATH"
+
+{{- if eq .chezmoi.os "darwin" }}
+export PNPM_HOME="$HOME/Library/pnpm"
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+{{- else }}
+export PNPM_HOME="$HOME/.local/share/pnpm"
+{{- end }}
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) [ -d "$PNPM_HOME/bin" ] && export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) [ -d "$PNPM_HOME" ] && export PATH="$PNPM_HOME:$PATH" ;;
+esac
+
+# --- Runtime manager (mise) ---
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate zsh)"
+elif [ -s "$HOME/.nvm/nvm.sh" ]; then
+  # Transition fallback until nvm is fully retired
+  export NVM_DIR="$HOME/.nvm"
+  . "$NVM_DIR/nvm.sh"
+fi
+
+# --- Workspace alias ---
+alias code-workspace='code *.code-workspace'
+
+# --- Git helpers ---
+gsync() {
+    if [ -z "$1" ]; then
+        echo "Usage: gsync <branch_name>"
+        return 1
+    fi
+
+    if git checkout "$1"; then
+        if ! git pull; then
+            echo "\nWarning: Checked out '$1', but failed to pull latest changes."
+        fi
+    else
+        echo "\nError: Could not check out branch '$1'."
+    fi
+}
+
+gc() {
+    if [ -z "$1" ]; then
+        echo "Usage: gc <branch_name>"
+        return 1
+    fi
+
+    local branch_name="$1"
+    if git checkout -b "$branch_name" 2>/dev/null || git checkout "$branch_name" 2>/dev/null; then
+        return 0
+    fi
+
+    echo "Error: Could not switch to or create branch '$branch_name'."
+    return 1
+}
+
+gfrebase() {
+    if [ -z "$1" ]; then
+        echo "Usage: gfrebase <branch_name>"
+        return 1
+    fi
+
+    local branch_name="$1"
+    if ! git fetch origin "$branch_name"; then
+        echo "Error: Failed to fetch origin/$branch_name."
+        return 1
+    fi
+
+    if ! git rebase "origin/$branch_name"; then
+        echo "\nWARNING: Rebase failed (likely conflicts). Resolve and run 'git rebase --continue'."
+        return 1
+    fi
+}
+
+# --- Safety defaults ---
+export PIP_REQUIRE_VIRTUALENV=true
+
+# --- Editor ---
+export EDITOR="code --wait"
+export VISUAL="code --wait"
+
+# --- Prompt (oh-my-posh) ---
+if [ "$TERM_PROGRAM" != "Apple_Terminal" ] && command -v oh-my-posh >/dev/null 2>&1 && [ -f "$HOME/ZSHTheme.json" ]; then
+  eval "$(oh-my-posh init zsh --config "$HOME/ZSHTheme.json")"
+fi
+
+# --- FZF & Zsh plugins ---
+if command -v fzf >/dev/null 2>&1; then
+  eval "$(fzf --zsh)"
+fi
+
+{{- if eq .chezmoi.os "darwin" }}
+[ -f "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ] && \
+  source "$(brew --prefix)/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
+[ -f "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
+  source "$(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+{{- else }}
+[ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ] && \
+  source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=244'
+[ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
+  source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+{{- end }}
+
+# Machine- or VM-local overrides (never committed to GitHub)
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
