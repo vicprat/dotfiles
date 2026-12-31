@@ -39,7 +39,9 @@ set -g @dracula-battery-label "⚡"
 
 # Extended keys
 set -g extended-keys on
+{{- if eq .chezmoi.os "darwin" }}
 set -g extended-keys-format csi-u
+{{- end }}
 
 # --- Initialize TPM (always last) ---
 run '~/.tmux/plugins/tpm/tpm'

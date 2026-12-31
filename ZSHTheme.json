@@ -8,7 +8,7 @@
         {
           "foreground": "#d8dee9",
           "style": "plain",
-          "template": "<#5e81ac>[</><#88c0d0>\ueb99 {{ .UserName }}{{ if eq .OS \"linux\" }}@{{ .HostName }}{{ end }}</><#5e81ac>]</>",
+          "template": "<#5e81ac>[</><#88c0d0>\ueb99 {{ .UserName }}{{ if ne .OS \"darwin\" }}@{{ .HostName }}{{ end }}</><#5e81ac>]</>",
           "type": "session"
         },
         {

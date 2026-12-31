@@ -95,7 +95,13 @@ node -v && npm -v && psql --version
 ssh-init <git-host> <your-email> [ed25519|rsa]
 ```
 
-Install tmux plugins once inside tmux: press **`Ctrl+b`** then **`I`** (uppercase).
+Load your new tmux config and install plugins once inside tmux:
+
+```bash
+tmux source-file ~/.tmux.conf
+```
+
+Then press **`Ctrl+b`** followed by **`I`** (uppercase) to install Dracula and TPM plugins.
 
 ---
 
