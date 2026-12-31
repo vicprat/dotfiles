@@ -2,6 +2,8 @@
 {{- $email := promptStringOnce . "email" "Git email for this machine/VM" -}}
 {{- $profile := promptStringOnce . "profile" "Machine profile (host / work-vm / personal-vm)" "host" -}}
 
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}
